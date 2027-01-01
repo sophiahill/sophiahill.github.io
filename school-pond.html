@@ -1,0 +1,18 @@
+---
+layout: default
+title: school pond
+---
+{% assign school_pond_photos = site.static_files | where_exp: "image", "image.path contains 'assets/images/school-pond/'" | sort: "path" %}
+<section class="collection-page" aria-labelledby="page-title">
+  <header class="intro">
+    <p class="eyebrow">work</p>
+    <h1 id="page-title">school pond</h1>
+  </header>
+  <div class="gallery" aria-label="school pond">
+    {% for photo in school_pond_photos %}
+    <figure class="gallery-item {% cycle 'school-pond-gallery': 'gallery-item--wide', 'gallery-item--offset', 'gallery-item--last' %}">
+      <img src="{{ photo.path | relative_url }}" alt="school pond photograph {{ forloop.index }}" decoding="async" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}">
+    </figure>
+    {% endfor %}
+  </div>
+</section>

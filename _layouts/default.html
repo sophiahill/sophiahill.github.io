@@ -1,0 +1,66 @@
+---
+layout: null
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="{{ site.description | escape }}">
+    <meta name="theme-color" content="#f8f7f4">
+    <title>{{ page.title | default: site.title | escape }}</title>
+    <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  </head>
+  <body id="top">
+    <header class="site-header">
+      <a class="wordmark" href="{{ '/' | relative_url }}" aria-label="sophia hill, home">sophia hill</a>
+      <details class="site-menu">
+        <summary class="menu-trigger">menu</summary>
+        <nav class="menu-panel" aria-label="site navigation">
+          <div class="menu-group">
+            <p class="menu-label">work</p>
+            <ul class="menu-subfolders">
+              <li><a href="{{ '/self-portraits.html' | relative_url }}">self-portraits</a></li>
+              <li><a href="{{ '/red-string-and-hair.html' | relative_url }}">red string and hair</a></li>
+              <li><a href="{{ '/cyanotypes.html' | relative_url }}">cyanotypes</a></li>
+              <li><a href="{{ '/school-pond.html' | relative_url }}">school pond</a></li>
+              <li><a href="{{ '/misc.html' | relative_url }}">misc.</a></li>
+              <li><a href="{{ '/fisheye.html' | relative_url }}">fisheye</a></li>
+              <li><a href="{{ '/bear-valley.html' | relative_url }}">bear valley</a></li>
+              <li><a href="{{ '/garden.html' | relative_url }}">garden</a></li>
+              <li><a href="{{ '/stinson-beach.html' | relative_url }}">stinson beach</a></li>
+            </ul>
+          </div>
+          <div class="menu-group">
+            <p class="menu-label">zines</p>
+            <ul class="menu-subfolders">
+              <li><a href="{{ '/zines.html#moon-song' | relative_url }}">moon song</a></li>
+              <li><a href="{{ '/zines.html#self-portraits' | relative_url }}">self-portraits</a></li>
+              <li><a href="{{ '/zines.html#bunny' | relative_url }}">bunny</a></li>
+            </ul>
+          </div>
+          <a class="menu-link" href="{{ '/' | relative_url }}#about">about</a>
+          <a class="menu-link" href="{{ '/' | relative_url }}#contact">contact</a>
+        </nav>
+      </details>
+    </header>
+
+    <main>
+      {{ content }}
+    </main>
+
+    <footer class="site-footer">
+      <span>© {{ site.time | date: '%Y' }} sophia hill</span>
+      <a href="{{ '/' | relative_url }}#top">back to top ↑</a>
+    </footer>
+
+    <script>
+      const siteMenu = document.querySelector(".site-menu");
+      siteMenu.querySelectorAll(".menu-panel a").forEach((link) => {
+        link.addEventListener("click", () => {
+          siteMenu.open = false;
+        });
+      });
+    </script>
+  </body>
+</html>

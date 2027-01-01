@@ -1,125 +1,37 @@
 ---
-layout: null
+layout: default
+title: sophia hill | photography
 ---
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="{{ site.description | escape }}">
-    <meta name="theme-color" content="#f8f7f4">
-    <title>{{ site.title | escape }}</title>
-    <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
-  </head>
-  <body id="top">
-    <aside class="site-sidebar">
-      <a class="wordmark" href="#top" aria-label="Sophia Hill, home">sophia hill</a>
-      <nav aria-label="Main navigation">
-        <ul class="sidebar-nav">
-          <li class="sidebar-work">
-            <span class="sidebar-label">work</span>
-            <ul class="sidebar-subfolders">
-              <li><a href="#work">self-portraits</a></li>
-              <li><a href="#cyanotypes">cyanotypes</a></li>
-            </ul>
-          </li>
-          <li><a href="#about">about</a></li>
-          <li><a href="#contact">contact</a></li>
-        </ul>
-      </nav>
-    </aside>
+{% assign featured_portrait = site.static_files | where_exp: "image", "image.path contains 'assets/images/self-portraits/'" | sort: "path" | first %}
+<section class="home-page" aria-labelledby="home-title">
+  <h1 class="visually-hidden" id="home-title">sophia hill photography</h1>
+  {% if featured_portrait %}
+  <figure class="home-feature">
+    <img src="{{ featured_portrait.path | relative_url }}" alt="Self-portrait photograph" decoding="async" fetchpriority="high">
+  </figure>
+  {% endif %}
+</section>
 
-    <main>
-      <section class="intro" aria-labelledby="page-title">
-        <p class="eyebrow">Photography</p>
-        <h1 id="page-title">self-portraits</h1>
-      </section>
+<section class="text-section" id="about" aria-labelledby="about-title">
+  <p class="eyebrow">a little about</p>
+  <h2 id="about-title">about</h2>
+  <p class="placeholder-copy">I use self-portraiture to explore emotions I can’t yet name. In familiar rooms and places marked by difficult histories, I transform my body and surroundings through gesture, pose, and recurring motifs. I work intuitively, often understanding an image only after it’s made; moving between the camera and the frame makes me both subject and witness. Over time, the photographs help me trace how I relate to the people and places around me—and bridge the distance between how I’m seen and how I feel. Making them is an honest way to process difficult emotions and reclaim agency.</p>
+</section>
 
-      {% assign self_portraits = site.static_files | where_exp: "image", "image.path contains 'self-portraits/'" | sort: "path" %}
-      <section class="gallery" id="work" aria-label="self-portraits">
-        {% if self_portraits.size > 0 %}
-          {% for photo in self_portraits %}
-          <figure class="gallery-item {% cycle 'gallery-item--wide', 'gallery-item--offset', 'gallery-item--last' %}">
-            <img src="{{ photo.path | relative_url }}" alt="Self-portrait photograph {{ forloop.index }}" decoding="async" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}">
-          </figure>
-          {% endfor %}
-        {% else %}
-        <figure class="gallery-item gallery-item--wide">
-          <div class="photo-placeholder photo-placeholder--wide" role="img" aria-label="Photograph placeholder one. Add your photograph here.">
-            <span class="placeholder-index">01</span>
-            <span class="placeholder-prompt">Add a photograph</span>
-          </div>
-          <figcaption>Photograph 01</figcaption>
-        </figure>
-        <figure class="gallery-item gallery-item--offset">
-          <div class="photo-placeholder photo-placeholder--portrait" role="img" aria-label="Photograph placeholder two. Add your photograph here.">
-            <span class="placeholder-index">02</span>
-            <span class="placeholder-prompt">Add a photograph</span>
-          </div>
-          <figcaption>Photograph 02</figcaption>
-        </figure>
-        <figure class="gallery-item gallery-item--last">
-          <div class="photo-placeholder photo-placeholder--landscape" role="img" aria-label="Photograph placeholder three. Add your photograph here.">
-            <span class="placeholder-index">03</span>
-            <span class="placeholder-prompt">Add a photograph</span>
-          </div>
-          <figcaption>Photograph 03</figcaption>
-        </figure>
-        {% endif %}
-      </section>
-
-      {% assign cyanotype_photos = site.static_files | where_exp: "image", "image.path contains 'cyanotypes/'" | sort: "path" %}
-      <section class="cyanotypes-section" id="cyanotypes" aria-labelledby="cyanotypes-title">
-        <div class="section-heading">
-          <p class="eyebrow">Cyanotype prints</p>
-          <h2 id="cyanotypes-title">cyanotypes</h2>
-        </div>
-        <div class="gallery" aria-label="Cyanotype prints">
-          {% if cyanotype_photos.size > 0 %}
-            {% for photo in cyanotype_photos %}
-            <figure class="gallery-item {% cycle 'cyanotypes-gallery': 'gallery-item--wide', 'gallery-item--offset', 'gallery-item--last' %}">
-              <img src="{{ photo.path | relative_url }}" alt="Cyanotype print {{ forloop.index }}" decoding="async" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}">
-            </figure>
-            {% endfor %}
-          {% else %}
-          <figure class="gallery-item gallery-item--wide">
-            <div class="photo-placeholder photo-placeholder--wide" role="img" aria-label="Cyanotype placeholder. Add a cyanotype print here.">
-              <span class="placeholder-index">01</span>
-              <span class="placeholder-prompt">Add a cyanotype</span>
-            </div>
-          </figure>
-          {% endif %}
-        </div>
-      </section>
-
-      <section class="text-section" id="about" aria-labelledby="about-title">
-        <p class="eyebrow">A little about</p>
-        <h2 id="about-title">About</h2>
-        <p class="placeholder-copy">I use self-portraiture to explore emotions I can’t yet name. In familiar rooms and places marked by difficult histories, I transform my body and surroundings through gesture, pose, and recurring motifs. I work intuitively, often understanding an image only after it’s made; moving between the camera and the frame makes me both subject and witness. Over time, the photographs help me trace how I relate to the people and places around me—and bridge the distance between how I’m seen and how I feel. Making them is an honest way to process difficult emotions and reclaim agency.</p>
-      </section>
-
-      <section class="contact-section" id="contact" aria-labelledby="contact-title">
-        <div>
-          <p class="eyebrow">Get in touch</p>
-          <h2 id="contact-title">Contact</h2>
-        </div>
-        <div class="contact-links">
-          <a href="mailto:sophiahill18@gmail.com">sophiahill18@gmail.com</a>
-          <a href="https://www.instagram.com/sometimesoph/" target="_blank" rel="noopener noreferrer" aria-label="Instagram: @sometimesoph">
-            <svg class="instagram-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-              <rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"></rect>
-              <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"></circle>
-              <circle cx="17.6" cy="6.5" r="1" fill="currentColor"></circle>
-            </svg>
-            <span>@sometimesoph</span>
-          </a>
-        </div>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <span>© {{ site.time | date: '%Y' }} Sophia Hill</span>
-      <a href="#top">Back to top ↑</a>
-    </footer>
-  </body>
-</html>
+<section class="contact-section" id="contact" aria-labelledby="contact-title">
+  <div>
+    <p class="eyebrow">get in touch</p>
+    <h2 id="contact-title">contact</h2>
+  </div>
+  <div class="contact-links">
+    <a href="mailto:sophiahill18@gmail.com">sophiahill18@gmail.com</a>
+    <a href="https://www.instagram.com/sometimesoph/" target="_blank" rel="noopener noreferrer" aria-label="Instagram: @sometimesoph">
+      <svg class="instagram-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"></rect>
+        <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"></circle>
+        <circle cx="17.6" cy="6.5" r="1" fill="currentColor"></circle>
+      </svg>
+      <span>@sometimesoph</span>
+    </a>
+  </div>
+</section>

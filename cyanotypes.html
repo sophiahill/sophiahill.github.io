@@ -1,0 +1,24 @@
+---
+layout: default
+title: cyanotypes
+---
+{% assign cyanotype_362 = site.static_files | where_exp: "image", "image.path contains 'assets/images/cyanotypes/img362.jpg'" | first %}
+{% assign cyanotype_348 = site.static_files | where_exp: "image", "image.path contains 'assets/images/cyanotypes/img348.jpg'" | first %}
+{% assign cyanotype_341 = site.static_files | where_exp: "image", "image.path contains 'assets/images/cyanotypes/img341.jpg'" | first %}
+<section class="collection-page" aria-labelledby="page-title">
+  <header class="intro">
+    <p class="eyebrow">work</p>
+    <h1 id="page-title">cyanotypes</h1>
+  </header>
+  <div class="gallery gallery--cyanotypes" aria-label="cyanotypes">
+    <figure class="gallery-item gallery-item--wide">
+      <img src="{{ cyanotype_362.path | relative_url }}" alt="cyanotype print 1" decoding="async" fetchpriority="high">
+    </figure>
+    <figure class="gallery-item gallery-item--offset">
+      <img src="{{ cyanotype_348.path | relative_url }}" alt="cyanotype print 2" decoding="async" loading="lazy">
+    </figure>
+    <figure class="gallery-item gallery-item--last">
+      <img src="{{ cyanotype_341.path | relative_url }}" alt="cyanotype print 3" decoding="async" loading="lazy">
+    </figure>
+  </div>
+</section>

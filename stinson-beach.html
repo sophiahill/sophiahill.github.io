@@ -1,0 +1,28 @@
+---
+layout: default
+title: stinson beach
+---
+{% assign stinson_beach_photos = site.static_files | where_exp: "image", "image.path contains 'assets/images/stinson-beach/'" | sort: "path" %}
+{% assign stinson_beach_first_photo = site.static_files | where_exp: "image", "image.path contains 'assets/images/stinson-beach/000001560005.jpg'" | first %}
+{% assign stinson_beach_last_photo = site.static_files | where_exp: "image", "image.path contains 'assets/images/stinson-beach/000001560001.jpg'" | first %}
+<section class="collection-page" aria-labelledby="page-title">
+  <header class="intro">
+    <p class="eyebrow">work</p>
+    <h1 id="page-title">stinson beach</h1>
+  </header>
+  <div class="gallery" aria-label="stinson beach">
+    <figure class="gallery-item {% cycle 'stinson-beach-gallery': 'gallery-item--wide', 'gallery-item--offset', 'gallery-item--last' %}">
+      <img src="{{ stinson_beach_first_photo.path | relative_url }}" alt="stinson beach photograph 1" decoding="async" fetchpriority="high">
+    </figure>
+    {% for photo in stinson_beach_photos %}
+    {% if photo.path != stinson_beach_first_photo.path and photo.path != stinson_beach_last_photo.path %}
+      <figure class="gallery-item {% cycle 'stinson-beach-gallery': 'gallery-item--wide', 'gallery-item--offset', 'gallery-item--last' %}">
+        <img src="{{ photo.path | relative_url }}" alt="stinson beach photograph {{ forloop.index | minus: 1 }}" decoding="async" loading="lazy">
+      </figure>
+    {% endif %}
+    {% endfor %}
+    <figure class="gallery-item {% cycle 'stinson-beach-gallery': 'gallery-item--wide', 'gallery-item--offset', 'gallery-item--last' %}">
+      <img src="{{ stinson_beach_last_photo.path | relative_url }}" alt="stinson beach photograph 17" decoding="async" loading="lazy">
+    </figure>
+  </div>
+</section>

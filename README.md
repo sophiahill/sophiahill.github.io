@@ -1,14 +1,18 @@
-# Sophia Hill — Photography
+# sophia hill | photography
 
 A minimal, responsive photography portfolio built with GitHub Pages and Jekyll. The design takes cues from the reference sites: quiet typography, generous white space, restrained navigation, and a gallery that puts photographs first.
 
-## Photographs
+## galleries
 
-The supplied self-portrait JPEGs are in `assets/images/self-portraits/`. The Jekyll page automatically displays JPEGs in that folder, sorted by filename. Add more `.jpg` files to the folder to include them.
+The home page features one self-portrait. Work collections are separate click-through pages: `self-portraits`, `cyanotypes`, `school pond`, `misc.`, `fisheye`, `bear valley`, `garden`, and `stinson beach`.
 
-The supplied cyanotype JPEGs are in `assets/images/cyanotypes/`; that section also automatically displays JPEGs sorted by filename. Both galleries contain only photographs supplied for this site; there are no sample or stock photos. Update the generated alt text in `index.html` if you want more specific descriptions for screen readers.
+Self-portrait JPEGs in `assets/images/self-portraits/` are displayed in filename order. The cyanotypes page shows `img362`, followed by `img348` and `img341` side by side. The `misc.` gallery excludes its `.xmp` sidecar and uses web JPEGs converted from the supplied PSD and CR2 files. Galleries contain supplied photographs only; there are no sample or stock photos.
 
-## Personalize the page
+## zines
+
+Zine media lives in lower-case folders under `assets/zines/`. The zines page and menu list moon song, self-portraits, and bunny in that order. The `self-portraits` and `moon song` folders contain numbered spreads, shown in order; click a cover image to advance. The `bunny` folder contains the bunny flipbook video.
+
+## personalize the page
 
 Update the About text, email address, or Instagram link in `index.html` if you want to change what appears on the page.
 
