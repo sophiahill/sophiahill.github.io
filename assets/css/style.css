@@ -40,18 +40,21 @@ a:focus-visible {
   outline-offset: 5px;
 }
 
-.site-header,
 main,
 .site-footer {
-  width: min(var(--page-width), calc(100% - 96px));
-  margin-inline: auto;
+  width: min(var(--page-width), calc(100% - 280px));
+  margin-left: max(250px, calc((100% - 940px) / 2));
+  margin-right: auto;
 }
 
-.site-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-block: 34px;
+.site-sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 5;
+  width: 220px;
+  padding: 36px 28px;
+  border-right: 1px solid var(--line);
+  background: var(--paper);
 }
 
 .wordmark {
@@ -59,11 +62,29 @@ main,
   letter-spacing: -0.045em;
 }
 
-.site-header nav {
-  display: flex;
-  gap: 30px;
+.sidebar-nav,
+.sidebar-subfolders {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sidebar-nav {
+  display: grid;
+  gap: 26px;
+  margin-top: 82px;
   color: #55534e;
   font-size: 13px;
+}
+
+.sidebar-subfolders {
+  display: grid;
+  gap: 12px;
+  margin: 14px 0 0 10px;
+  padding-left: 14px;
+  border-left: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
 }
 
 .intro {
@@ -117,8 +138,11 @@ h2 {
 
 .gallery-item img {
   display: block;
-  width: 100%;
+  width: auto;
   height: auto;
+  max-width: 100%;
+  max-height: 58vh;
+  margin-inline: auto;
 }
 
 .gallery-item--wide {
@@ -176,6 +200,14 @@ h2 {
   aspect-ratio: 1.08 / 1;
 }
 
+.cyanotypes-section {
+  margin-top: clamp(120px, 18vw, 220px);
+}
+
+.section-heading {
+  margin-bottom: 42px;
+}
+
 .placeholder-index,
 .placeholder-prompt {
   position: absolute;
@@ -224,8 +256,24 @@ figcaption {
   border-top: 1px solid var(--line);
 }
 
-.contact-section .placeholder-copy {
-  padding-bottom: 6px;
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+  font-size: 13px;
+}
+
+.contact-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.instagram-icon {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
 }
 
 .site-footer {
@@ -238,22 +286,50 @@ figcaption {
 }
 
 @media (max-width: 680px) {
-  .site-header,
   main,
   .site-footer {
     width: calc(100% - 40px);
+    margin-inline: auto;
   }
 
-  .site-header {
-    padding-block: 22px;
+  .site-sidebar {
+    position: sticky;
+    inset: 0 0 auto;
+    width: 100%;
+    padding: 18px 20px 14px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .sidebar-nav {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    margin-top: 14px;
+  }
+
+  .sidebar-work {
+    display: flex;
+    flex-basis: 100%;
+    align-items: baseline;
+    gap: 12px;
+  }
+
+  .sidebar-subfolders {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    border: 0;
   }
 
   .wordmark {
     font-size: 17px;
   }
 
-  .site-header nav {
-    gap: 17px;
+  .site-sidebar nav {
     font-size: 12px;
   }
 
