@@ -1,0 +1,83 @@
+---
+layout: null
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="{{ site.description | escape }}">
+    <meta name="theme-color" content="#f8f7f4">
+    <title>{{ site.title | escape }}</title>
+    <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  </head>
+  <body id="top">
+    <header class="site-header">
+      <a class="wordmark" href="#top" aria-label="Sophia Hill, home">sophia hill</a>
+      <nav aria-label="Main navigation">
+        <a href="#work">work</a>
+        <a href="#about">about</a>
+        <a href="#contact">contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">Photography</p>
+        <h1 id="page-title">Self-portraits</h1>
+      </section>
+
+      {% assign self_portraits = site.static_files | where_exp: "image", "image.path contains 'self-portraits/'" | sort: "path" %}
+      <section class="gallery" id="work" aria-label="Self-portraits">
+        {% if self_portraits.size > 0 %}
+          {% for photo in self_portraits %}
+          <figure class="gallery-item {% cycle 'gallery-item--wide', 'gallery-item--offset', 'gallery-item--last' %}">
+            <img src="{{ photo.path | relative_url }}" alt="Self-portrait photograph {{ forloop.index }}" decoding="async" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}">
+          </figure>
+          {% endfor %}
+        {% else %}
+        <figure class="gallery-item gallery-item--wide">
+          <div class="photo-placeholder photo-placeholder--wide" role="img" aria-label="Photograph placeholder one. Add your photograph here.">
+            <span class="placeholder-index">01</span>
+            <span class="placeholder-prompt">Add a photograph</span>
+          </div>
+          <figcaption>Photograph 01</figcaption>
+        </figure>
+        <figure class="gallery-item gallery-item--offset">
+          <div class="photo-placeholder photo-placeholder--portrait" role="img" aria-label="Photograph placeholder two. Add your photograph here.">
+            <span class="placeholder-index">02</span>
+            <span class="placeholder-prompt">Add a photograph</span>
+          </div>
+          <figcaption>Photograph 02</figcaption>
+        </figure>
+        <figure class="gallery-item gallery-item--last">
+          <div class="photo-placeholder photo-placeholder--landscape" role="img" aria-label="Photograph placeholder three. Add your photograph here.">
+            <span class="placeholder-index">03</span>
+            <span class="placeholder-prompt">Add a photograph</span>
+          </div>
+          <figcaption>Photograph 03</figcaption>
+        </figure>
+        {% endif %}
+      </section>
+
+      <section class="text-section" id="about" aria-labelledby="about-title">
+        <p class="eyebrow">A little about</p>
+        <h2 id="about-title">About</h2>
+        <p class="placeholder-copy">Add a short introduction here when you’re ready. Share only the details you’d like visitors to know.</p>
+      </section>
+
+      <section class="contact-section" id="contact" aria-labelledby="contact-title">
+        <div>
+          <p class="eyebrow">Get in touch</p>
+          <h2 id="contact-title">Contact</h2>
+        </div>
+        <p class="placeholder-copy">Add your preferred contact information or link here.</p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>© {{ site.time | date: '%Y' }} Sophia Hill</span>
+      <a href="#top">Back to top ↑</a>
+    </footer>
+  </body>
+</html>
