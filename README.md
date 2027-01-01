@@ -4,9 +4,9 @@ A minimal, responsive photography portfolio built with GitHub Pages and Jekyll. 
 
 ## galleries
 
-The home page features one self-portrait. Work collections are separate click-through pages: `self-portraits`, `cyanotypes`, `school pond`, `misc.`, `fisheye`, `bear valley`, `garden`, and `stinson beach`.
+The home page features one self-portrait. Work collections are separate click-through pages: `self-portraits`, `cyanotypes`, `school pond`, `misc.`, `fisheye`, `bear valley`, `garden`, and `stinson beach`. The `misc.` index links to separate `black and white` and `color` galleries.
 
-Self-portrait JPEGs in `assets/images/self-portraits/` are displayed in filename order. The cyanotypes page shows `img362`, followed by `img348` and `img341` side by side. The `misc.` gallery excludes its `.xmp` sidecar and uses web JPEGs converted from the supplied PSD and CR2 files. Galleries contain supplied photographs only; there are no sample or stock photos.
+Self-portrait JPEGs in `assets/images/self-portraits/` are displayed in filename order. The cyanotypes page shows `img362`, followed by `img348` and `img341` side by side. The `misc.` galleries use web JPEGs converted from the supplied PSD and CR2 files. Galleries contain supplied photographs only; there are no sample or stock photos.
 
 ## zines
 

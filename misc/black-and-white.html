@@ -1,0 +1,18 @@
+---
+layout: default
+title: misc. - black and white
+---
+{% assign misc_photos = site.static_files | where_exp: "image", "image.path contains 'assets/images/misc/black-and-white/'" | sort: "path" %}
+<section class="collection-page" aria-labelledby="page-title">
+  <header class="intro">
+    <p class="eyebrow"><a href="{{ '/misc.html' | relative_url }}">misc.</a></p>
+    <h1 id="page-title">black and white</h1>
+  </header>
+  <div class="gallery" aria-label="black and white photographs">
+    {% for photo in misc_photos %}
+    <figure class="gallery-item {% cycle 'misc-black-and-white-gallery': 'gallery-item--wide', 'gallery-item--offset', 'gallery-item--last' %}">
+      <img src="{{ photo.path | relative_url }}" alt="black and white photograph {{ forloop.index }}" decoding="async" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}">
+    </figure>
+    {% endfor %}
+  </div>
+</section>

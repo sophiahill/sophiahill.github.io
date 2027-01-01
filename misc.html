@@ -2,17 +2,27 @@
 layout: default
 title: misc.
 ---
-{% assign misc_photos = site.static_files | where_exp: "image", "image.path contains 'assets/images/misc/'" | sort: "path" %}
+{% assign black_and_white_photos = site.static_files | where_exp: "image", "image.path contains 'assets/images/misc/black-and-white/'" | sort: "path" %}
+{% assign color_photos = site.static_files | where_exp: "image", "image.path contains 'assets/images/misc/color/'" | sort: "path" %}
 <section class="collection-page" aria-labelledby="page-title">
   <header class="intro">
     <p class="eyebrow">work</p>
     <h1 id="page-title">misc.</h1>
   </header>
-  <div class="gallery" aria-label="misc.">
-    {% for photo in misc_photos %}
-    <figure class="gallery-item {% cycle 'misc-gallery': 'gallery-item--wide', 'gallery-item--offset', 'gallery-item--last' %}">
-      <img src="{{ photo.path | relative_url }}" alt="miscellaneous photograph {{ forloop.index }}" decoding="async" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}">
-    </figure>
-    {% endfor %}
+  <div class="misc-categories" aria-label="misc. collections">
+    <a class="misc-category" href="{{ '/misc/black-and-white.html' | relative_url }}">
+      <img src="{{ black_and_white_photos.first.path | relative_url }}" alt="" decoding="async" fetchpriority="high">
+      <span class="misc-category-label">
+        <span>black and white</span>
+        <span>{{ black_and_white_photos.size }} photographs</span>
+      </span>
+    </a>
+    <a class="misc-category" href="{{ '/misc/color.html' | relative_url }}">
+      <img src="{{ color_photos.first.path | relative_url }}" alt="" decoding="async" loading="lazy">
+      <span class="misc-category-label">
+        <span>color</span>
+        <span>{{ color_photos.size }} photographs</span>
+      </span>
+    </a>
   </div>
 </section>

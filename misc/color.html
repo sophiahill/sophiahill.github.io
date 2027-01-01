@@ -1,0 +1,18 @@
+---
+layout: default
+title: misc. - color
+---
+{% assign misc_photos = site.static_files | where_exp: "image", "image.path contains 'assets/images/misc/color/'" | sort: "path" %}
+<section class="collection-page" aria-labelledby="page-title">
+  <header class="intro">
+    <p class="eyebrow"><a href="{{ '/misc.html' | relative_url }}">misc.</a></p>
+    <h1 id="page-title">color</h1>
+  </header>
+  <div class="gallery" aria-label="color photographs">
+    {% for photo in misc_photos %}
+    <figure class="gallery-item {% cycle 'misc-color-gallery': 'gallery-item--wide', 'gallery-item--offset', 'gallery-item--last' %}">
+      <img src="{{ photo.path | relative_url }}" alt="color photograph {{ forloop.index }}" decoding="async" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}">
+    </figure>
+    {% endfor %}
+  </div>
+</section>
