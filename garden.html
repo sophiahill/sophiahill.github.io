@@ -1,0 +1,18 @@
+---
+layout: default
+title: garden
+---
+{% assign garden_photos = site.static_files | where_exp: "image", "image.path contains 'assets/images/garden/'" | sort: "path" %}
+<section class="collection-page" aria-labelledby="page-title">
+  <header class="intro">
+    <p class="eyebrow">work</p>
+    <h1 id="page-title">garden</h1>
+  </header>
+  <div class="gallery" aria-label="garden">
+    {% for photo in garden_photos %}
+    <figure class="gallery-item {% cycle 'garden-gallery': 'gallery-item--wide', 'gallery-item--offset', 'gallery-item--last' %}">
+      <img src="{{ photo.path | relative_url }}" alt="garden photograph {{ forloop.index }}" decoding="async" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}">
+    </figure>
+    {% endfor %}
+  </div>
+</section>

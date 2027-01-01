@@ -1,0 +1,74 @@
+---
+layout: default
+title: zines
+---
+{% assign self_portrait_zine_pages = site.static_files | where_exp: "spread", "spread.path contains 'assets/zines/self-portraits/'" | sort: "path" %}
+{% assign moon_song_pages = site.static_files | where_exp: "spread", "spread.path contains 'assets/zines/moon song/'" | sort: "path" %}
+<section class="collection-page zines-page" aria-labelledby="page-title">
+  <header class="intro">
+    <p class="eyebrow">zines</p>
+    <h1 id="page-title">zines</h1>
+  </header>
+  <article class="zine-item" id="moon-song">
+    <h2>moon song</h2>
+    {% if moon_song_pages.size > 0 %}
+    <div class="zine-flipbook" data-flipbook data-zine-title="moon song">
+      <button class="zine-flipbook-page" type="button" aria-label="Next moon song spread">
+        <img src="{{ moon_song_pages.first.path | relative_url }}" alt="moon song zine cover" decoding="async" fetchpriority="high">
+      </button>
+      <p class="zine-page-count" data-page-count aria-live="polite" aria-atomic="true">01 / {{ moon_song_pages.size }}</p>
+      <ol data-flipbook-pages hidden>
+        {% for spread in moon_song_pages %}
+        <li data-src="{{ spread.path | relative_url | escape }}"></li>
+        {% endfor %}
+      </ol>
+    </div>
+    {% endif %}
+  </article>
+  <article class="zine-item" id="self-portraits">
+    <h2>self-portraits</h2>
+    {% if self_portrait_zine_pages.size > 0 %}
+    <div class="zine-flipbook" data-flipbook data-zine-title="self-portraits">
+      <button class="zine-flipbook-page" type="button" aria-label="Next zine spread">
+        <img src="{{ self_portrait_zine_pages.first.path | relative_url }}" alt="self-portraits zine cover" decoding="async" fetchpriority="high">
+      </button>
+      <p class="zine-page-count" data-page-count aria-live="polite" aria-atomic="true">01 / {{ self_portrait_zine_pages.size }}</p>
+      <ol data-flipbook-pages hidden>
+        {% for spread in self_portrait_zine_pages %}
+        <li data-src="{{ spread.path | relative_url | escape }}"></li>
+        {% endfor %}
+      </ol>
+    </div>
+    {% endif %}
+  </article>
+  <article class="zine-item" id="bunny">
+    <h2>bunny</h2>
+    <video class="zine-video" controls preload="metadata" playsinline aria-label="bunny flipbook">
+      <source src="{{ '/assets/zines/bunny/bunny-flipbook.mp4' | relative_url }}" type="video/mp4">
+      Your browser does not support embedded video.
+    </video>
+  </article>
+</section>
+<script>
+  document.querySelectorAll("[data-flipbook]").forEach((flipbook) => {
+    const pages = Array.from(flipbook.querySelectorAll("[data-flipbook-pages] li"), (page) => page.dataset.src);
+    const button = flipbook.querySelector(".zine-flipbook-page");
+    const image = button.querySelector("img");
+    const pageCount = flipbook.querySelector("[data-page-count]");
+    let pageIndex = 0;
+
+    button.addEventListener("click", () => {
+      if (pageIndex >= pages.length - 1) return;
+
+      pageIndex += 1;
+      image.src = pages[pageIndex];
+      image.alt = `${flipbook.dataset.zineTitle} zine spread ${String(pageIndex + 1).padStart(2, "0")}`;
+      pageCount.textContent = `${String(pageIndex + 1).padStart(2, "0")} / ${pages.length}`;
+      button.disabled = pageIndex === pages.length - 1;
+      button.setAttribute(
+        "aria-label",
+        button.disabled ? "Last zine spread" : `Next ${flipbook.dataset.zineTitle} spread, ${pageIndex + 2} of ${pages.length}`,
+      );
+    });
+  });
+</script>

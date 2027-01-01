@@ -1,0 +1,18 @@
+---
+layout: default
+title: bear valley
+---
+{% assign bear_valley_photos = site.static_files | where_exp: "image", "image.path contains 'assets/images/bear-valley/'" | sort: "path" %}
+<section class="collection-page" aria-labelledby="page-title">
+  <header class="intro">
+    <p class="eyebrow">work</p>
+    <h1 id="page-title">bear valley</h1>
+  </header>
+  <div class="gallery" aria-label="bear valley">
+    {% for photo in bear_valley_photos %}
+    <figure class="gallery-item {% cycle 'bear-valley-gallery': 'gallery-item--wide', 'gallery-item--offset', 'gallery-item--last' %}">
+      <img src="{{ photo.path | relative_url }}" alt="bear valley photograph {{ forloop.index }}" decoding="async" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}">
+    </figure>
+    {% endfor %}
+  </div>
+</section>

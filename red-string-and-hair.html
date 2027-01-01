@@ -1,0 +1,18 @@
+---
+layout: default
+title: red string and hair
+---
+{% assign red_string_and_hair_photos = site.static_files | where_exp: "image", "image.path contains 'assets/images/red-string-and-hair/'" | sort: "path" %}
+<section class="collection-page" aria-labelledby="page-title">
+  <header class="intro">
+    <p class="eyebrow">work</p>
+    <h1 id="page-title">red string and hair</h1>
+  </header>
+  <div class="gallery" aria-label="red string and hair">
+    {% for photo in red_string_and_hair_photos %}
+    <figure class="gallery-item {% cycle 'red-string-and-hair-gallery': 'gallery-item--wide', 'gallery-item--offset', 'gallery-item--last' %}">
+      <img src="{{ photo.path | relative_url }}" alt="red string and hair photograph {{ forloop.index }}" decoding="async" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}">
+    </figure>
+    {% endfor %}
+  </div>
+</section>
