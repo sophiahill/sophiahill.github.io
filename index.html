@@ -2,14 +2,11 @@
 layout: default
 title: sophia hill | photography
 ---
-{% assign featured_portrait = site.static_files | where_exp: "image", "image.path contains 'assets/images/self-portraits/'" | sort: "path" | first %}
 <section class="home-page" aria-labelledby="home-title">
   <h1 class="visually-hidden" id="home-title">sophia hill photography</h1>
-  {% if featured_portrait %}
   <figure class="home-feature">
-    <img src="{{ featured_portrait.path | relative_url }}" alt="Self-portrait photograph" decoding="async" fetchpriority="high">
+    <img src="{{ '/assets/images/home/IMG_1198_drawn.jpg' | relative_url }}" alt="Self-portrait photograph" decoding="async" fetchpriority="high">
   </figure>
-  {% endif %}
 </section>
 
 <section class="text-section" id="about" aria-labelledby="about-title">
