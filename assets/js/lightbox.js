@@ -8,7 +8,7 @@
   const previousButton = dialog.querySelector("[data-lightbox-previous]");
   const nextButton = dialog.querySelector("[data-lightbox-next]");
   const triggers = document.querySelectorAll(
-    ".gallery-item img, .home-feature img, .zine-flipbook-page img, .misc-category img"
+    ".gallery-item img, .home-feature img, .zine-flipbook-page img"
   );
   let activeSequence = null;
   let activeIndex = 0;
@@ -43,12 +43,9 @@
     }
 
     const gallery = image.closest(".gallery");
-    const miscCategories = image.closest(".misc-categories");
     const galleryImages = gallery
       ? Array.from(gallery.querySelectorAll(".gallery-item img"))
-      : miscCategories
-        ? Array.from(miscCategories.querySelectorAll(".misc-category img"))
-        : [image];
+      : [image];
 
     return {
       items: galleryImages.map((galleryImage) => ({

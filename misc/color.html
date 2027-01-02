@@ -3,16 +3,30 @@ layout: default
 title: misc. - color
 ---
 {% assign misc_photos = site.static_files | where_exp: "image", "image.path contains 'assets/images/misc/color/'" | sort: "path" %}
+{% assign photo_order = site.data.gallery_order.misc_color %}
 <section class="collection-page" aria-labelledby="page-title">
   <header class="intro">
     <p class="eyebrow"><a href="{{ '/misc.html' | relative_url }}">misc.</a></p>
     <h1 id="page-title">color</h1>
   </header>
   <div class="gallery" aria-label="color photographs">
+    {% assign display_index = 0 %}
+    {% for photo_path in photo_order %}
+      {% assign photo = misc_photos | where: "path", photo_path | first %}
+      {% if photo %}
+        {% assign display_index = display_index | plus: 1 %}
+        <figure class="gallery-item {% cycle 'misc-color-gallery': 'gallery-item--wide', 'gallery-item--offset', 'gallery-item--last' %}">
+          <img src="{{ photo.path | relative_url }}" alt="color photograph {{ display_index }}" decoding="async" loading="{% if display_index == 1 %}eager{% else %}lazy{% endif %}">
+        </figure>
+      {% endif %}
+    {% endfor %}
     {% for photo in misc_photos %}
-    <figure class="gallery-item {% cycle 'misc-color-gallery': 'gallery-item--wide', 'gallery-item--offset', 'gallery-item--last' %}">
-      <img src="{{ photo.path | relative_url }}" alt="color photograph {{ forloop.index }}" decoding="async" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}">
-    </figure>
+      {% unless photo_order contains photo.path %}
+        {% assign display_index = display_index | plus: 1 %}
+        <figure class="gallery-item {% cycle 'misc-color-gallery': 'gallery-item--wide', 'gallery-item--offset', 'gallery-item--last' %}">
+          <img src="{{ photo.path | relative_url }}" alt="color photograph {{ display_index }}" decoding="async" loading="{% if display_index == 1 %}eager{% else %}lazy{% endif %}">
+        </figure>
+      {% endunless %}
     {% endfor %}
   </div>
 </section>

@@ -3,7 +3,7 @@ layout: default
 title: misc. - black and white
 ---
 {% assign misc_photos = site.static_files | where_exp: "image", "image.path contains 'assets/images/misc/black-and-white/'" | sort: "path" %}
-{% assign tree_shadow_photo = misc_photos | where_exp: "image", "image.path contains 'tree_shadow_transparent_18x24.jpg'" | first %}
+{% assign photo_order = site.data.gallery_order.misc_black_and_white %}
 <section class="collection-page" aria-labelledby="page-title">
   <header class="intro">
     <p class="eyebrow"><a href="{{ '/misc.html' | relative_url }}">misc.</a></p>
@@ -11,19 +11,22 @@ title: misc. - black and white
   </header>
   <div class="gallery" aria-label="black and white photographs">
     {% assign display_index = 0 %}
-    {% for photo in misc_photos %}
-    {% unless photo.path contains 'tree_shadow_transparent_18x24.jpg' %}
-      {% assign display_index = display_index | plus: 1 %}
-      <figure class="gallery-item {% cycle 'misc-black-and-white-gallery': 'gallery-item--wide', 'gallery-item--offset', 'gallery-item--last' %}">
-        <img src="{{ photo.path | relative_url }}" alt="black and white photograph {{ display_index }}" decoding="async" loading="{% if display_index == 1 %}eager{% else %}lazy{% endif %}">
-      </figure>
-      {% if display_index == 9 %}
+    {% for photo_path in photo_order %}
+      {% assign photo = misc_photos | where: "path", photo_path | first %}
+      {% if photo %}
         {% assign display_index = display_index | plus: 1 %}
         <figure class="gallery-item {% cycle 'misc-black-and-white-gallery': 'gallery-item--wide', 'gallery-item--offset', 'gallery-item--last' %}">
-          <img src="{{ tree_shadow_photo.path | relative_url }}" alt="black and white photograph {{ display_index }}" decoding="async" loading="lazy">
+          <img src="{{ photo.path | relative_url }}" alt="black and white photograph {{ display_index }}" decoding="async" loading="{% if display_index == 1 %}eager{% else %}lazy{% endif %}">
         </figure>
       {% endif %}
-    {% endunless %}
+    {% endfor %}
+    {% for photo in misc_photos %}
+      {% unless photo_order contains photo.path %}
+        {% assign display_index = display_index | plus: 1 %}
+        <figure class="gallery-item {% cycle 'misc-black-and-white-gallery': 'gallery-item--wide', 'gallery-item--offset', 'gallery-item--last' %}">
+          <img src="{{ photo.path | relative_url }}" alt="black and white photograph {{ display_index }}" decoding="async" loading="{% if display_index == 1 %}eager{% else %}lazy{% endif %}">
+        </figure>
+      {% endunless %}
     {% endfor %}
   </div>
 </section>

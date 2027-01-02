@@ -271,14 +271,14 @@ h2 {
   left: 50%;
   display: grid;
   place-items: center;
-  width: min(calc(100vw - 96px), 1195.48px);
+  width: min(calc(100vw - 96px), 1793.22px);
   margin: clamp(42px, 8vw, 96px) auto clamp(120px, 21vw, 270px);
   transform: translateX(-50%);
 }
 
 .home-feature img {
-  max-width: min(100%, 1415.7px);
-  max-height: 63.9545vh;
+  max-width: min(100%, 2123.55px);
+  max-height: 95.93175vh;
 }
 
 .collection-page {
@@ -617,7 +617,7 @@ figcaption {
   }
 
   .home-feature {
-    width: min(100%, 1195.48px);
+    width: min(100%, 1793.22px);
   }
 
   .site-header {
