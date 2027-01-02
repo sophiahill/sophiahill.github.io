@@ -11,14 +11,18 @@ title: misc.
   </header>
   <div class="misc-categories" aria-label="misc. collections">
     <div class="misc-category">
-      <img src="{{ black_and_white_photos.first.path | relative_url }}" alt="black and white collection preview" decoding="async" fetchpriority="high">
+      <a class="misc-category-preview" href="{{ '/misc/black-and-white.html' | relative_url }}" aria-label="View black and white photographs">
+        <img src="{{ black_and_white_photos.first.path | relative_url }}" alt="black and white collection preview" decoding="async" fetchpriority="high">
+      </a>
       <a class="misc-category-label" href="{{ '/misc/black-and-white.html' | relative_url }}">
         <span>black and white</span>
         <span>{{ black_and_white_photos.size }} photographs</span>
       </a>
     </div>
     <div class="misc-category">
-      <img src="{{ color_photos.first.path | relative_url }}" alt="color collection preview" decoding="async" loading="lazy">
+      <a class="misc-category-preview" href="{{ '/misc/color.html' | relative_url }}" aria-label="View color photographs">
+        <img src="{{ color_photos.first.path | relative_url }}" alt="color collection preview" decoding="async" loading="lazy">
+      </a>
       <a class="misc-category-label" href="{{ '/misc/color.html' | relative_url }}">
         <span>color</span>
         <span>{{ color_photos.size }} photographs</span>
