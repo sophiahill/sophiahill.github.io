@@ -189,8 +189,8 @@ h2 {
   display: block;
   width: auto;
   height: auto;
-  max-width: min(100%, 990px);
-  max-height: 50.6vh;
+  max-width: min(100%, 1089px);
+  max-height: 55.66vh;
   margin-inline: auto;
 }
 
@@ -269,7 +269,7 @@ h2 {
 .home-feature {
   display: grid;
   place-items: center;
-  width: min(100%, 836px);
+  width: min(100%, 919.6px);
   margin: clamp(42px, 8vw, 96px) auto clamp(120px, 21vw, 270px);
 }
 
@@ -293,7 +293,7 @@ h2 {
 .misc-category img {
   display: block;
   width: 100%;
-  height: min(352px, 41.8vh);
+  height: min(387.2px, 45.98vh);
   background: var(--placeholder);
   object-fit: contain;
 }
@@ -334,7 +334,7 @@ h2 {
 }
 
 .zine-item {
-  max-width: 990px;
+  max-width: 1089px;
 }
 
 .zine-item h2 {
@@ -398,7 +398,7 @@ h2 {
 .zine-flipbook-page img {
   display: block;
   width: 100%;
-  max-height: 63.8vh;
+  max-height: 70.18vh;
   margin-inline: auto;
   object-fit: contain;
 }
