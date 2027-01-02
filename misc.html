@@ -10,19 +10,19 @@ title: misc.
     <h1 id="page-title">misc.</h1>
   </header>
   <div class="misc-categories" aria-label="misc. collections">
-    <a class="misc-category" href="{{ '/misc/black-and-white.html' | relative_url }}">
-      <img src="{{ black_and_white_photos.first.path | relative_url }}" alt="" decoding="async" fetchpriority="high">
-      <span class="misc-category-label">
+    <div class="misc-category">
+      <img src="{{ black_and_white_photos.first.path | relative_url }}" alt="black and white collection preview" decoding="async" fetchpriority="high">
+      <a class="misc-category-label" href="{{ '/misc/black-and-white.html' | relative_url }}">
         <span>black and white</span>
         <span>{{ black_and_white_photos.size }} photographs</span>
-      </span>
-    </a>
-    <a class="misc-category" href="{{ '/misc/color.html' | relative_url }}">
-      <img src="{{ color_photos.first.path | relative_url }}" alt="" decoding="async" loading="lazy">
-      <span class="misc-category-label">
+      </a>
+    </div>
+    <div class="misc-category">
+      <img src="{{ color_photos.first.path | relative_url }}" alt="color collection preview" decoding="async" loading="lazy">
+      <a class="misc-category-label" href="{{ '/misc/color.html' | relative_url }}">
         <span>color</span>
         <span>{{ color_photos.size }} photographs</span>
-      </span>
-    </a>
+      </a>
+    </div>
   </div>
 </section>
