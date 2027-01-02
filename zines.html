@@ -4,6 +4,7 @@ title: zines
 ---
 {% assign self_portrait_zine_pages = site.static_files | where_exp: "spread", "spread.path contains 'assets/zines/self-portraits/'" | sort: "path" %}
 {% assign moon_song_pages = site.static_files | where_exp: "spread", "spread.path contains 'assets/zines/moon song/'" | sort: "path" %}
+{% assign school_pond_zine_pages = site.static_files | where_exp: "spread", "spread.path contains 'assets/zines/school pond/'" | sort: "path" %}
 <section class="collection-page zines-page" aria-labelledby="page-title">
   <header class="intro">
     <p class="eyebrow">zines</p>
@@ -13,9 +14,13 @@ title: zines
     <h2>moon song</h2>
     {% if moon_song_pages.size > 0 %}
     <div class="zine-flipbook" data-flipbook data-zine-title="moon song">
-      <button class="zine-flipbook-page" type="button" aria-label="Next moon song spread">
+      <div class="zine-flipbook-controls" role="group" aria-label="moon song spread controls">
+        <button class="zine-flipbook-control" type="button" data-previous aria-label="Previous moon song spread" disabled>←</button>
+        <button class="zine-flipbook-control" type="button" data-next aria-label="Next moon song spread">→</button>
+      </div>
+      <figure class="zine-flipbook-page">
         <img src="{{ moon_song_pages.first.path | relative_url }}" alt="moon song zine cover" decoding="async" fetchpriority="high">
-      </button>
+      </figure>
       <p class="zine-page-count" data-page-count aria-live="polite" aria-atomic="true">01 / {{ moon_song_pages.size }}</p>
       <ol data-flipbook-pages hidden>
         {% for spread in moon_song_pages %}
@@ -29,12 +34,36 @@ title: zines
     <h2>self-portraits</h2>
     {% if self_portrait_zine_pages.size > 0 %}
     <div class="zine-flipbook" data-flipbook data-zine-title="self-portraits">
-      <button class="zine-flipbook-page" type="button" aria-label="Next zine spread">
+      <div class="zine-flipbook-controls" role="group" aria-label="self-portraits spread controls">
+        <button class="zine-flipbook-control" type="button" data-previous aria-label="Previous self-portraits spread" disabled>←</button>
+        <button class="zine-flipbook-control" type="button" data-next aria-label="Next self-portraits spread">→</button>
+      </div>
+      <figure class="zine-flipbook-page">
         <img src="{{ self_portrait_zine_pages.first.path | relative_url }}" alt="self-portraits zine cover" decoding="async" fetchpriority="high">
-      </button>
+      </figure>
       <p class="zine-page-count" data-page-count aria-live="polite" aria-atomic="true">01 / {{ self_portrait_zine_pages.size }}</p>
       <ol data-flipbook-pages hidden>
         {% for spread in self_portrait_zine_pages %}
+        <li data-src="{{ spread.path | relative_url | escape }}"></li>
+        {% endfor %}
+      </ol>
+    </div>
+    {% endif %}
+  </article>
+  <article class="zine-item" id="school-pond">
+    <h2>school pond</h2>
+    {% if school_pond_zine_pages.size > 0 %}
+    <div class="zine-flipbook" data-flipbook data-zine-title="school pond">
+      <div class="zine-flipbook-controls" role="group" aria-label="school pond spread controls">
+        <button class="zine-flipbook-control" type="button" data-previous aria-label="Previous school pond spread" disabled>←</button>
+        <button class="zine-flipbook-control" type="button" data-next aria-label="Next school pond spread">→</button>
+      </div>
+      <figure class="zine-flipbook-page">
+        <img src="{{ school_pond_zine_pages.first.path | relative_url }}" alt="school pond zine cover" decoding="async" loading="lazy">
+      </figure>
+      <p class="zine-page-count" data-page-count aria-live="polite" aria-atomic="true">01 / {{ school_pond_zine_pages.size }}</p>
+      <ol data-flipbook-pages hidden>
+        {% for spread in school_pond_zine_pages %}
         <li data-src="{{ spread.path | relative_url | escape }}"></li>
         {% endfor %}
       </ol>
@@ -52,23 +81,35 @@ title: zines
 <script>
   document.querySelectorAll("[data-flipbook]").forEach((flipbook) => {
     const pages = Array.from(flipbook.querySelectorAll("[data-flipbook-pages] li"), (page) => page.dataset.src);
-    const button = flipbook.querySelector(".zine-flipbook-page");
-    const image = button.querySelector("img");
+    const previousButton = flipbook.querySelector("[data-previous]");
+    const nextButton = flipbook.querySelector("[data-next]");
+    const image = flipbook.querySelector(".zine-flipbook-page img");
     const pageCount = flipbook.querySelector("[data-page-count]");
     let pageIndex = 0;
 
-    button.addEventListener("click", () => {
-      if (pageIndex >= pages.length - 1) return;
+    const showPage = (index) => {
+      if (index < 0 || index >= pages.length) return;
 
-      pageIndex += 1;
+      pageIndex = index;
       image.src = pages[pageIndex];
-      image.alt = `${flipbook.dataset.zineTitle} zine spread ${String(pageIndex + 1).padStart(2, "0")}`;
+      image.alt = pageIndex === 0
+        ? `${flipbook.dataset.zineTitle} zine cover`
+        : `${flipbook.dataset.zineTitle} zine spread ${String(pageIndex + 1).padStart(2, "0")}`;
       pageCount.textContent = `${String(pageIndex + 1).padStart(2, "0")} / ${pages.length}`;
-      button.disabled = pageIndex === pages.length - 1;
-      button.setAttribute(
-        "aria-label",
-        button.disabled ? "Last zine spread" : `Next ${flipbook.dataset.zineTitle} spread, ${pageIndex + 2} of ${pages.length}`,
-      );
+      previousButton.disabled = pageIndex === 0;
+      nextButton.disabled = pageIndex === pages.length - 1;
+    };
+
+    nextButton.addEventListener("click", () => {
+      showPage(pageIndex + 1);
+    });
+
+    previousButton.addEventListener("click", () => {
+      showPage(pageIndex - 1);
+    });
+
+    flipbook.addEventListener("lightbox:pagechange", (event) => {
+      showPage(event.detail.index);
     });
   });
 </script>

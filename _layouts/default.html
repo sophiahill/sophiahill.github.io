@@ -22,8 +22,6 @@ layout: null
             <ul class="menu-subfolders">
               <li><a href="{{ '/self-portraits.html' | relative_url }}">self-portraits</a></li>
               <li><a href="{{ '/red-string-and-hair.html' | relative_url }}">red string and hair</a></li>
-              <li><a href="{{ '/cyanotypes.html' | relative_url }}">cyanotypes</a></li>
-              <li><a href="{{ '/school-pond.html' | relative_url }}">school pond</a></li>
               <li>
                 <a href="{{ '/misc.html' | relative_url }}">misc.</a>
                 <ul class="menu-subfolders menu-subfolders--nested">
@@ -31,10 +29,11 @@ layout: null
                   <li><a href="{{ '/misc/color.html' | relative_url }}">color</a></li>
                 </ul>
               </li>
-              <li><a href="{{ '/fisheye.html' | relative_url }}">fisheye</a></li>
-              <li><a href="{{ '/bear-valley.html' | relative_url }}">bear valley</a></li>
-              <li><a href="{{ '/garden.html' | relative_url }}">garden</a></li>
+              <li><a href="{{ '/cyanotypes.html' | relative_url }}">cyanotypes</a></li>
               <li><a href="{{ '/stinson-beach.html' | relative_url }}">stinson beach</a></li>
+              <li><a href="{{ '/garden.html' | relative_url }}">garden</a></li>
+              <li><a href="{{ '/bear-valley.html' | relative_url }}">bear valley</a></li>
+              <li><a href="{{ '/fisheye.html' | relative_url }}">fisheye</a></li>
             </ul>
           </div>
           <div class="menu-group">
@@ -42,6 +41,7 @@ layout: null
             <ul class="menu-subfolders">
               <li><a href="{{ '/zines.html#moon-song' | relative_url }}">moon song</a></li>
               <li><a href="{{ '/zines.html#self-portraits' | relative_url }}">self-portraits</a></li>
+              <li><a href="{{ '/zines.html#school-pond' | relative_url }}">school pond</a></li>
               <li><a href="{{ '/zines.html#bunny' | relative_url }}">bunny</a></li>
             </ul>
           </div>
@@ -60,6 +60,16 @@ layout: null
       <a href="{{ '/' | relative_url }}#top">back to top ↑</a>
     </footer>
 
+    <dialog class="lightbox" data-lightbox aria-label="Image viewer">
+      <button class="lightbox-close" type="button" data-lightbox-close aria-label="Close image viewer">×</button>
+      <button class="lightbox-navigation lightbox-navigation--previous" type="button" data-lightbox-previous aria-label="Previous image">←</button>
+      <figure class="lightbox-content">
+        <img class="lightbox-image" data-lightbox-image alt="">
+        <figcaption class="lightbox-count" data-lightbox-count aria-live="polite" aria-atomic="true"></figcaption>
+      </figure>
+      <button class="lightbox-navigation lightbox-navigation--next" type="button" data-lightbox-next aria-label="Next image">→</button>
+    </dialog>
+
     <script>
       const siteMenu = document.querySelector(".site-menu");
       siteMenu.querySelectorAll(".menu-panel a").forEach((link) => {
@@ -68,5 +78,6 @@ layout: null
         });
       });
     </script>
+    <script src="{{ '/assets/js/lightbox.js' | relative_url }}" defer></script>
   </body>
 </html>

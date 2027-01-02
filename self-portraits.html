@@ -3,16 +3,32 @@ layout: default
 title: self-portraits
 ---
 {% assign self_portraits = site.static_files | where_exp: "image", "image.path contains 'assets/images/self-portraits/'" | sort: "path" %}
+{% assign featured_portrait_one = self_portraits | where_exp: "image", "image.path contains '8.25x13_border_1.5x1.jpg'" | first %}
+{% assign featured_portrait_two = self_portraits | where_exp: "image", "image.path contains '8x10.jpg'" | first %}
+{% assign featured_portrait_three = self_portraits | where_exp: "image", "image.path contains '9x6_1in_border.jpg'" | first %}
 <section class="collection-page" aria-labelledby="page-title">
   <header class="intro">
     <p class="eyebrow">work</p>
     <h1 id="page-title">self-portraits</h1>
   </header>
   <div class="gallery" aria-label="self-portraits">
-    {% for photo in self_portraits %}
-    <figure class="gallery-item {% cycle 'self-portraits-gallery': 'gallery-item--wide', 'gallery-item--offset', 'gallery-item--last' %}">
-      <img src="{{ photo.path | relative_url }}" alt="self-portrait photograph {{ forloop.index }}" decoding="async" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}">
+    <figure class="gallery-item gallery-item--wide">
+      <img src="{{ featured_portrait_one.path | relative_url }}" alt="self-portrait photograph 1" decoding="async" loading="eager" fetchpriority="high">
     </figure>
+    <figure class="gallery-item gallery-item--offset">
+      <img src="{{ featured_portrait_two.path | relative_url }}" alt="self-portrait photograph 2" decoding="async" loading="lazy">
+    </figure>
+    <figure class="gallery-item gallery-item--last">
+      <img src="{{ featured_portrait_three.path | relative_url }}" alt="self-portrait photograph 3" decoding="async" loading="lazy">
+    </figure>
+    {% assign display_index = 3 %}
+    {% for photo in self_portraits %}
+    {% unless photo.path contains '8.25x13_border_1.5x1.jpg' or photo.path contains '8x10.jpg' or photo.path contains '9x6_1in_border.jpg' %}
+      {% assign display_index = display_index | plus: 1 %}
+      <figure class="gallery-item {% cycle 'self-portraits-gallery': 'gallery-item--wide', 'gallery-item--offset', 'gallery-item--last' %}">
+        <img src="{{ photo.path | relative_url }}" alt="self-portrait photograph {{ display_index }}" decoding="async" loading="lazy">
+      </figure>
+    {% endunless %}
     {% endfor %}
   </div>
 </section>
