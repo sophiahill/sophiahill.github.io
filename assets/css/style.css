@@ -267,10 +267,18 @@ h2 {
 }
 
 .home-feature {
+  position: relative;
+  left: 50%;
   display: grid;
   place-items: center;
-  width: min(100%, 919.6px);
+  width: min(calc(100vw - 96px), 1195.48px);
   margin: clamp(42px, 8vw, 96px) auto clamp(120px, 21vw, 270px);
+  transform: translateX(-50%);
+}
+
+.home-feature img {
+  max-width: min(100%, 1415.7px);
+  max-height: 63.9545vh;
 }
 
 .collection-page {
@@ -606,6 +614,10 @@ figcaption {
   .site-footer {
     width: calc(100% - 40px);
     margin-inline: auto;
+  }
+
+  .home-feature {
+    width: min(100%, 1195.48px);
   }
 
   .site-header {
